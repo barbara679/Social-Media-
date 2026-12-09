@@ -1,0 +1,321 @@
+{
+ "workdir": "/path/to/work/28468-ripple-brook",
+ "address": "28468 Ripple Brook Lane",
+ "city": "Menifee, California",
+ "beds": 5,
+ "baths": 4,
+ "sqft": "3,687",
+ "thumbnail_photo": "/path/to/work/28468-ripple-brook/photos/01.jpg",
+ "thumb_tagline": "5 BEDS  \u2022  4 BATHS  \u2022  POOL & SPA",
+ "narration": "audio/narration.wav",
+ "narration_offset": 4.0,
+ "music": "audio/music.mp3",
+ "music_a_end": 60,
+ "music_b_start": 150,
+ "title_in": 6.0,
+ "title_out": 12.6,
+ "opening": [
+  {
+   "src": "seg/drone_valley.mp4",
+   "ss": 0.0,
+   "slot": 4.0,
+   "tr": "fade"
+  },
+  {
+   "src": "seg/drone_approach.mp4",
+   "ss": 1.0,
+   "slot": 8.5,
+   "tr": "fade"
+  }
+ ],
+ "shots": [
+  {
+   "src": "clips/c01.mp4",
+   "ss": 0.3,
+   "slot": 3.0,
+   "tr": "smoothleft"
+  },
+  {
+   "src": "clips/c02.mp4",
+   "ss": 0.0,
+   "slot": 3.2,
+   "tr": "smoothright",
+   "label": "Living Room"
+  },
+  {
+   "src": "clips/c03.mp4",
+   "ss": 0.2,
+   "slot": 2.8,
+   "tr": "slideleft"
+  },
+  {
+   "src": "clips/c04.mp4",
+   "ss": 0.2,
+   "slot": 3.4,
+   "tr": "fade",
+   "label": "Formal Dining"
+  },
+  {
+   "src": "clips/c05.mp4",
+   "ss": 0.0,
+   "slot": 4.3,
+   "tr": "smoothleft",
+   "label": "Family Room"
+  },
+  {
+   "src": "clips/c06.mp4",
+   "ss": 0.2,
+   "slot": 3.6,
+   "tr": "slideright",
+   "label": "Gourmet Kitchen"
+  },
+  {
+   "src": "clips/c07.mp4",
+   "ss": 0.2,
+   "slot": 3.0,
+   "tr": "smoothleft"
+  },
+  {
+   "src": "clips/c08.mp4",
+   "ss": 0.0,
+   "slot": 2.4,
+   "tr": "fade"
+  },
+  {
+   "src": "clips/c09.mp4",
+   "ss": 0.2,
+   "slot": 3.8,
+   "tr": "slideleft",
+   "label": "Main-Level Bedroom"
+  },
+  {
+   "src": "clips/c10.mp4",
+   "ss": 0.2,
+   "slot": 4.0,
+   "tr": "smoothright",
+   "label": "Primary Suite"
+  },
+  {
+   "src": "clips/c11.mp4",
+   "ss": 0.2,
+   "slot": 3.3,
+   "tr": "smoothleft",
+   "label": "Primary Bath"
+  },
+  {
+   "src": "clips/c12.mp4",
+   "ss": 0.2,
+   "slot": 3.3,
+   "tr": "fade"
+  },
+  {
+   "src": "clips/c13.mp4",
+   "ss": 0.0,
+   "slot": 3.6,
+   "tr": "slideright",
+   "label": "Home Office"
+  },
+  {
+   "src": "clips/c14.mp4",
+   "ss": 0.2,
+   "slot": 3.0,
+   "tr": "fadeblack",
+   "label": "Bedroom"
+  },
+  {
+   "src": "clips/c16.mp4",
+   "ss": 0.0,
+   "slot": 4.4,
+   "tr": "smoothright",
+   "label": "Covered Patio"
+  },
+  {
+   "src": "clips/c17.mp4",
+   "ss": 0.0,
+   "slot": 4.4,
+   "tr": "fade",
+   "label": "Fire Pit Lounge"
+  },
+  {
+   "src": "clips/c18.mp4",
+   "ss": 0.2,
+   "slot": 3.4,
+   "tr": "smoothleft",
+   "label": "Pool"
+  },
+  {
+   "src": "clips/c19.mp4",
+   "ss": 0.2,
+   "slot": 3.0,
+   "tr": "slideright",
+   "label": "Pool & Spa"
+  },
+  {
+   "src": "clips/c20.mp4",
+   "ss": 0.2,
+   "slot": 3.2,
+   "tr": "smoothright",
+   "label": "Outdoor Kitchen"
+  },
+  {
+   "src": "clips/c21.mp4",
+   "ss": 0.2,
+   "slot": 2.8,
+   "tr": "slideleft"
+  },
+  {
+   "src": "clips/c22.mp4",
+   "ss": 0.2,
+   "slot": 2.8,
+   "tr": "fade"
+  }
+ ],
+ "closing": {
+  "src": "seg/drone_pullback.mp4",
+  "ss": 0.0,
+  "slot": 16.5
+ },
+ "stat_times": [
+  0.2,
+  2.8,
+  5.5
+ ],
+ "endcard_at": 8.2,
+ "reel": {
+  "open_src": "seg/drone_approach_v.mp4",
+  "open_ss": 4.0,
+  "open_slot": 8.0,
+  "close_src": "seg/drone_pullback_v.mp4",
+  "close_slot": 8.5,
+  "open_line": [
+   0,
+   7.9
+  ],
+  "welcome_line": [
+   92.7,
+   94.18
+  ],
+  "welcome_at": 5.6,
+  "music_start": 8,
+  "slot": 1.765
+ },
+ "reel_shots": [
+  {
+   "src": "clips/c01.mp4",
+   "ss": 0.5,
+   "xc": 0.5,
+   "tr": "slideup",
+   "label": "Twilight"
+  },
+  {
+   "src": "clips/c02.mp4",
+   "ss": 0.3,
+   "xc": 0.62,
+   "tr": "slideleft",
+   "label": "Living Room"
+  },
+  {
+   "src": "clips/c04.mp4",
+   "ss": 0.3,
+   "xc": 0.5,
+   "tr": "slideright",
+   "label": "Formal Dining"
+  },
+  {
+   "src": "clips/c05.mp4",
+   "ss": 0.3,
+   "xc": 0.42,
+   "tr": "smoothleft",
+   "label": "Family Room"
+  },
+  {
+   "src": "clips/c06.mp4",
+   "ss": 0.3,
+   "xc": 0.38,
+   "tr": "slideleft",
+   "label": "Gourmet Kitchen"
+  },
+  {
+   "src": "clips/c07.mp4",
+   "ss": 0.3,
+   "xc": 0.65,
+   "tr": "slideup"
+  },
+  {
+   "src": "clips/c10.mp4",
+   "ss": 0.3,
+   "xc": 0.6,
+   "tr": "smoothright",
+   "label": "Primary Suite"
+  },
+  {
+   "src": "clips/c12.mp4",
+   "ss": 0.3,
+   "xc": 0.55,
+   "tr": "slideleft",
+   "label": "Primary Bath"
+  },
+  {
+   "src": "clips/c13.mp4",
+   "ss": 0.5,
+   "xc": 0.5,
+   "tr": "fade",
+   "label": "Home Office"
+  },
+  {
+   "src": "clips/c16.mp4",
+   "ss": 0.3,
+   "xc": 0.5,
+   "tr": "slideright",
+   "label": "Covered Patio"
+  },
+  {
+   "src": "clips/c17.mp4",
+   "ss": 0.3,
+   "xc": 0.5,
+   "tr": "smoothleft",
+   "label": "Fire Pit Lounge"
+  },
+  {
+   "src": "clips/c18.mp4",
+   "ss": 0.3,
+   "xc": 0.42,
+   "tr": "slideleft",
+   "label": "Pool"
+  },
+  {
+   "src": "clips/c19.mp4",
+   "ss": 0.3,
+   "xc": 0.45,
+   "tr": "slideup",
+   "label": "Pool & Spa"
+  },
+  {
+   "src": "clips/c20.mp4",
+   "ss": 0.3,
+   "xc": 0.5,
+   "tr": "slideright",
+   "label": "Outdoor Kitchen"
+  },
+  {
+   "src": "clips/c21.mp4",
+   "ss": 0.3,
+   "xc": 0.42,
+   "tr": "fade"
+  }
+ ],
+ "agent": {
+  "name": "Antonio V. Mendoza",
+  "brokerage": "AVM Real Estate Services",
+  "license": "DRE #01867817",
+  "phone": "323.605.4894",
+  "headshot": "brand/headshot.jpg",
+  "logo": "brand/logo.png",
+  "headshot_box": [
+   55,
+   40,
+   345,
+   330
+  ]
+ }
+}
