@@ -8,7 +8,7 @@ Needs plan["agent"]:
    "headshot_box": [55, 40, 345, 330]}   # optional square crop (source px) around head and shoulders
 Paths are relative to workdir. Writes into <workdir>/gfx_v/:
   pres.png   "PRESENTED BY <NAME>" under the opening title
-  bug.png    small logo on a light rounded chip, top right (shown between the title and the end card)
+  bug.png    small transparent logo (soft shadow, no box), top right (shown between the title and the end card)
   end_b.png  end card: address, city, stats, round headshot (no border), name, brokerage, license, phone, logo
 build_reel.py uses these automatically when plan["agent"] is set.
 """
@@ -42,14 +42,20 @@ def main(plan_path):
     W, H = 1080, 1920
     NAME = a['name'].upper()
 
-    logo = Image.open(os.path.join(wd, a['logo'])).convert('RGBA'); logo = logo.crop(logo.getbbox())
+    logo = Image.open(os.path.join(wd, a['logo'])).convert('RGBA')
+    logo = logo.crop(logo.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox())  # trim transparent padding
     hs = ImageOps.exif_transpose(Image.open(os.path.join(wd, a['headshot']))).convert('RGB')
 
-    def logo_chip(w, pad=14, alpha=225):
+    def logo_chip(w, pad=18, alpha=None):
+        # Transparent logo, no white box (Barbara's preference): soft dark shadow plus a faint light halo
+        # so gray lettering stays readable on bright rooms and on the dimmed end card.
         lg = logo.resize((w, int(logo.height * w / logo.width)), Image.LANCZOS)
         c = Image.new('RGBA', (lg.width + 2 * pad, lg.height + 2 * pad), (0, 0, 0, 0))
-        ImageDraw.Draw(c).rounded_rectangle((0, 0, c.width - 1, c.height - 1), radius=14, fill=(255, 255, 255, alpha))
-        c.alpha_composite(lg, (pad, pad)); return c
+        m = Image.new('L', c.size, 0); m.paste(lg.getchannel('A'), (pad, pad))
+        sh = Image.new('RGBA', c.size, (0, 0, 0, 0)); sh.putalpha(m.filter(ImageFilter.GaussianBlur(7)).point(lambda v: int(v * 0.6)))
+        halo = Image.new('RGBA', c.size, (255, 255, 255, 0))
+        halo.putalpha(m.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(4)).point(lambda v: int(v * 0.55)))
+        c.alpha_composite(sh, (2, 3)); c.alpha_composite(halo); c.alpha_composite(lg, (pad, pad)); return c
 
     def round_head(d):  # plain circle, no white border (Barbara's preference)
         box = a.get('headshot_box')
@@ -60,7 +66,7 @@ def main(plan_path):
         im.putalpha(m.resize((d, d), Image.LANCZOS)); return im
 
     # corner logo
-    bug = Image.new('RGBA', (W, H), (0, 0, 0, 0)); c = logo_chip(250, 12, 200)
+    bug = Image.new('RGBA', (W, H), (0, 0, 0, 0)); c = logo_chip(250)
     bug.alpha_composite(c, (W - c.width - 50, 120)); bug.save(f'{v}/bug.png')
 
     # presented-by line (sits under the stacked title from graphics.py)
@@ -82,7 +88,7 @@ def main(plan_path):
         info.append((y + 125, a['license'], Rg(30), 3))
     info.append((y + 185, a['phone'], Rg(52), 5))
     card.alpha_composite(shadowed((W, H), lambda d, col: [spaced(d, (W / 2, yy), t, f, sp, col) for yy, t, f, sp in info], 5, 200))
-    lg = logo_chip(300, 16); card.alpha_composite(lg, (W // 2 - lg.width // 2, y + 290))
+    lg = logo_chip(400); card.alpha_composite(lg, (W // 2 - lg.width // 2, y + 270))
     card.save(f'{v}/end_b.png')
     print('branding ->', v)
 

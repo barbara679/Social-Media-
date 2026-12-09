@@ -56,7 +56,7 @@ Ask only for what's missing:
 ## Agent branding (Reel only)
 - **Where to get it, in order:** the agent's existing FHM page (`https://social.foreverhomesmedia.com/<first>-<last>-listings/media/headshot.jpg` and `logo.png`; Antonio Mendoza's is `antonio-mendoza-listings`), files dropped in the listing folder, then the agent's website. Agent sites are usually blocked by the network: add the exact host with `update_environment` (images are often on a separate CDN host too). Look up the license on the CA DRE site if missing. Never redraw a logo.
 - Put them in `<workdir>/brand/` and add an `"agent"` block to plan.json (format in `scripts/brand_reel.py`). Set `headshot_box` to a square around head and shoulders and check the crop.
-- What it adds: "PRESENTED BY <NAME>" under the opening title, the logo on a light chip top right from the first cut until the end card, and an end card with the address, stats, **round headshot with no white border** (Barbara asked to remove the border), name, brokerage, license, phone and logo.
+- What it adds: "PRESENTED BY <NAME>" under the opening title, the logo top right with a transparent background (no white box; Barbara asked for this), using a transparent PNG/WebP of the logo from the first cut until the end card, and an end card with the address, stats, **round headshot with no white border** (Barbara asked to remove the border), name, brokerage, license, phone and logo.
 - Preview the end card and title over real frames before rendering, then QA the finished Reel.
 - California ads need the agent's name, brokerage and license number: the end card carries all three.
 
