@@ -102,5 +102,6 @@ Everything here was set and approved on the first walkthrough (28468 Ripple Broo
 - To land the track's real ending on the last frame: `music_a_end = total - (track_length - music_b_start) + 4` (4 s crossfade). Ripple Brook with Sloane: total 85.9 s, track 195 s, b_start 150 → a_end 45.
 
 ## Audio QA (every render)
+- **Narration sync:** run `silencedetect` on the final file; the first speech must start at `narration_offset` (+ ~0.5 s of the voice file's own lead-in). In Dec 2026 `adelay` placed after `loudnorm` was silently dropped and the narration ran 4 s ahead of the rooms; `build_walkthrough.py` now normalizes first and prepends real silence with `concat`. Use the same two-pass method in any hand-built mix.
 - `ffprobe -show_entries stream=codec_type,start_time` must show the audio starting at 0.000. An audio start of ~4.0 means the narration delay was mixed inside the video graph (silent intro); remix the audio on its own and remux with `-c:v copy`.
 - The audio duration must equal the video duration (pad the final mix with `apad=whole_dur=<total>`), or the music ending gets cut.

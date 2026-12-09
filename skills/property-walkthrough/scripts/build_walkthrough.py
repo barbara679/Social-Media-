@@ -80,9 +80,15 @@ def main(plan_path, dry=False):
     nar_len = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
                                     f"{wd}/{p['narration']}"], capture_output=True, text=True).stdout)
     nend = off + nar_len
+    # Two passes: adelay after loudnorm gets silently ignored (narration then runs ~4 s ahead of the picture),
+    # so normalize first, then prepend real silence with concat.
     run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f"{wd}/{p['narration']}", '-af',
-         f'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,adelay=delays={int(off*1000)}:all=1,apad=whole_dur={total}',
-         '-ac', '2', f'{wd}/audio/_narr.wav'])
+         'aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000', '-ac', '2', '-ar', '48000',
+         f'{wd}/audio/_narr_ln.wav'])
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-t', str(off), '-i', 'anullsrc=r=48000:cl=stereo',
+         '-i', f'{wd}/audio/_narr_ln.wav', '-filter_complex',
+         f'[0:a][1:a]concat=n=2:v=0:a=1,apad=whole_dur={total},atrim=0:{total}[o]', '-map', '[o]',
+         f'{wd}/audio/_narr.wav'])
     a_end, b_start = p.get('music_a_end'), p.get('music_b_start')
     vol = f"volume='if(lt(t,{off - 0.3}),0.9,if(gt(t,{nend}),0.85,0.3))':eval=frame,afade=t=out:st={total - 3}:d=3"
     if a_end and b_start:  # splice music: opening section + the track's real ending
